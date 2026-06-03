@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './Login.css'; // Importamos los estilos que crearemos en el siguiente paso
+import './Login.css'; // Importar  los estilos que crearemos en el siguiente paso
 
 function Login() {
   // Estados para almacenar el usuario y la contraseña
@@ -10,7 +10,7 @@ function Login() {
   const handleSubmit = (e) => {
     e.preventDefault(); // Evita que la página se recargue
     
-    //  cconectar esto con tu base de datos o API
+    //  cconectar esto con la base de datos o API
     if (email === '' || password === '') {
       alert('Por favor, rellena todos los campos');
     } else {

@@ -1,5 +1,5 @@
 import React from 'react';
-import Login from './Login.jsx'; // Fíjate en la extensión .jsx
+import Login from './Login.jsx'; // extensión .jsx
 import './App.css';
 
 function App() {

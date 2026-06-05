@@ -1,31 +1,63 @@
-/* --- CONTENEDOR Y TARJETA BASE  --- */
+/* --- VARIABLES DE COLORES PARA LOS TEMAS --- */
+.login-container.light {
+  --bg-form: #f7fbffc0;
+  --color-title: #333333;
+  --color-label: #464e5f;
+  --color-text: #555555;
+  --bg-input: #ffffff;
+  --border-input: #7b848f;
+  --color-input-text: #000000;
+  --overlay-bg: transparent;
+}
+
+.login-container.dark {
+  --bg-form: #1e2530e0; /* Gris azulado oscuro translúcido */
+  --color-title: #ffffff;
+  --color-label: #a0aec0;
+  --color-text: #e2e8f0;
+  --bg-input: #2d3748;
+  --border-input: #4a5568;
+  --color-input-text: #ffffff;
+  --overlay-bg: rgba(0, 0, 0, 0.4); /* Oscurece un poco la imagen de fondo */
+}
+
+/* --- CONTENEDOR Y TARJETA BASE --- */
 .login-container {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100vh;
   width: 100vw;
-  background-image: url('./imagenesh/Fondito.jpg');
-  background-size: cover; /* Cubrir pantalla */
-  background-position: center; /* Centra la imagen */
+  /* Degradado encima de la imagen para oscurecer en modo dark */
+  background-image: linear-gradient(var(--overlay-bg), var(--overlay-bg)), url('./imagenesh/Fondito.jpg');
+  background-size: cover;
+  background-position: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background-image 0.3s ease;
 }
 
 .login-form {
-  background: #f7fbffc0;
+  background: var(--bg-form);
   padding: 40px;
   border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   width: 100%;
   max-width: 400px;
   box-sizing: border-box;
+  transition: background 0.3s ease;
 }
 
 .login-form h2 {
   margin-bottom: 24px;
-  color: #333333;
+  color: var(--color-title);
   text-align: center;
   font-size: 28px;
+  transition: color 0.3s ease;
+}
+
+.welcome-text, .login-form p {
+  color: var(--color-text);
 }
 
 /* --- entrada de textito --- */
@@ -37,19 +69,22 @@
 .input-group label {
   display: block;
   margin-bottom: 8px;
-  color: #464e5f;
+  color: var(--color-label);
   font-size: 14px;
   font-weight: 600;
+  transition: color 0.3s ease;
 }
 
 .input-group input {
   width: 100%;
   padding: 12px;
-  border: 1px solid #7b848f;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-input);
+  color: var(--color-input-text);
   border-radius: 6px;
   font-size: 16px;
   box-sizing: border-box;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .input-group input:focus {
@@ -57,7 +92,17 @@
   outline: none;
 }
 
-/* --- Botonsito principal--- */
+/* --- Links interactivos --- */
+.forgot-password {
+  cursor: pointer;
+  margin-top: 15px;
+  text-align: center;
+  font-size: 14px;
+  text-decoration: underline;
+  color: var(--color-label);
+}
+
+/* --- Botonsito principal --- */
 .login-btn {
   width: 100%;
   padding: 12px;
@@ -74,7 +119,6 @@
   transition: all 0.2s ease;
 }
 
-/* mouse efeect */
 .login-btn:hover {
   background-image: linear-gradient(to bottom, #7a7bc4, #7bc0e9);
   box-shadow: 
@@ -82,10 +126,39 @@
     0 6px 14px rgba(0, 0, 0, 0.2);
 } 
 
-/* click */
 .login-btn:active {
   transform: translateY(1.5px);
   box-shadow: 
     inset 0 2px 6px rgba(0, 0, 0, 0.25), 
     0 2px 4px rgba(0, 0, 0, 0.1);
-} 
+}
+
+/* Estilos de pantallas extra */
+.offer-box, .service-box {
+  background: rgba(123, 132, 143, 0.15);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: var(--color-title);
+}
+
+/* --- BOTÓN FLOTANTE PARA CAMBIAR TEMA --- */
+.theme-toggle-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background-color: var(--bg-form);
+  color: var(--color-title);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: scale(1.05);
+}

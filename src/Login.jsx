@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './Login.css'; 
 
 function Login() {
@@ -12,48 +12,56 @@ function Login() {
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isRecovering, setIsRecovering] = useState(false); 
 
+  // --- ESTADO PARA EL TEMA CLARO / OSCURO ---
+  const [theme, setTheme] = useState(() => {
+    // Intenta recordar la preferencia del usuario
+    const savedTheme = localStorage.getItem('theme');
+    return savedTheme || 'light';
+  });
+
+  // Guardar la preferencia del tema cuando cambie
+  useEffect(() => {
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
   // Función para manejar el envío del formulario de Login
   const handleSubmit = (e) => {
     e.preventDefault();
     
-    // 1. Validación de campos vacíos
     if (email.trim() === '' || password.trim() === '') {
       alert('❌ Por favor, rellena todos los campos');
       return;
     }
 
-    // 2. Validación: Estructura correcta de un Correo Electrónico (Regex)
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert('❌ El correo electrónico no tiene un formato válido.');
       return;
     }
 
-    // 3. Validación: Contraseña con mínimo 8 caracteres
     if (password.length < 8) {
       alert('❌ La contraseña es demasiado corta. Debe tener un mínimo de 8 caracteres.');
       return;
     }
 
-    // --- LOGICA DE VERIFICACIÓN DE CREDENCIALES CORREGIDA 🛠️ ---
     const savedPassword = localStorage.getItem(`password_${email}`);
 
     if (savedPassword !== null) {
-      // Si el correo ya existe en la base de datos, VERIFICAMOS la contraseña
       if (password !== savedPassword) {
         alert('❌ Contraseña incorrecta. Inténtalo de nuevo o recupera tu contraseña.');
-        return; // Frena el inicio de sesión aquí
+        return; 
       }
     } else {
-      // Si el correo NO existe, lo registramos automáticamente con la contraseña que puso
       localStorage.setItem(`password_${email}`, password);
-      alert('📝 Cuenta registrada exitosamente con estas credenciales.');
+      alert('Cuenta registrada exitosamente con estas credenciales.');
     }
 
-    // Si pasa la verificación o es nuevo, inicia sesión
     setIsLoggedIn(true);
 
-    // Verificamos si este correo ya cuenta con suscripción activa
     const checkSubscription = localStorage.getItem(`subscribed_${email}`);
     if (checkSubscription === 'true') {
       setIsSubscribed(true); 
@@ -62,14 +70,12 @@ function Login() {
     }
   };
 
-  // Función para manejar la acción de Suscribirse
   const handleSubscribe = () => {
     localStorage.setItem(`subscribed_${email}`, 'true');
     setIsSubscribed(true);
-    alert('¡Gracias por suscribirte a la plataforma! 🎉');
+    alert('¡Gracias por suscribirte a la plataforma!');
   };
 
-  // Función para recuperar contraseña con candado de correo
   const handleRecoverySubmit = (e) => {
     e.preventDefault();
     
@@ -95,7 +101,6 @@ function Login() {
     }
   };
 
-  // Función para "Cerrar Sesión" y volver al inicio
   const handleLogout = () => {
     setIsLoggedIn(false);
     setIsSubscribed(false);
@@ -103,12 +108,17 @@ function Login() {
     setPassword('');
   };
 
-  
-  
+  // Botón reutilizable para cambiar de tema
+  const ThemeToggleButton = () => (
+    <button className="theme-toggle-btn" onClick={toggleTheme} type="button">
+      {theme === 'light' ? 'Modo Oscuro' : 'Modo Claro'}
+    </button>
+  );
 
   if (isRecovering) {
     return (
-      <div className="login-container">
+      <div className={`login-container ${theme}`}>
+        <ThemeToggleButton />
         <form className="login-form" onSubmit={handleRecoverySubmit}>
           <h2>Recuperar Contraseña</h2>
           <p className="welcome-text">Ingresa tu correo electrónico registrado para recuperar tus credenciales de acceso.</p>
@@ -135,12 +145,13 @@ function Login() {
 
   if (isLoggedIn && isSubscribed) {
     return (
-      <div className="login-container">
+      <div className={`login-container ${theme}`}>
+        <ThemeToggleButton />
         <div className="login-form success-screen">
-          <h2>¡Bienvenido de nuevo! ✨</h2>
+          <h2>¡Bienvenido de nuevo!</h2>
           <p className="welcome-text">Tu cuenta (<strong>{email}</strong>) se encuentra activa.</p>
           <div className="service-box">
-            <p>🚀 Ya puedes disfrutar de todos nuestros servicios premium.</p>
+            <p>Ya puedes disfrutar de todos nuestros servicios premium.</p>
           </div>
           <button onClick={handleLogout} className="login-btn logout-btn">Cerrar Sesión</button>
         </div>
@@ -150,10 +161,11 @@ function Login() {
 
   if (isLoggedIn && !isSubscribed) {
     return (
-      <div className="login-container">
+      <div className={`login-container ${theme}`}>
+        <ThemeToggleButton />
         <div className="login-form subscribe-screen">
-          <h2>¡Paso Casi Listo! 🎟️</h2>
-          <p>Para acceder al contenido exclusivo de la plataforma, necesitas activar tu suscripción.</p>
+          <h2>¡Paso Casi Listo! </h2>
+          <p className="welcome-text">Para acceder al contenido exclusivo de la plataforma, necesitas activar tu suscripción.</p>
           
           <div className="offer-box">
             <h3>Plan Maxi Premium</h3>
@@ -161,7 +173,7 @@ function Login() {
           </div>
 
           <button onClick={handleSubscribe} className="login-btn subscribe-btn">
-            Pulsar para Suscribirse ⚡
+            Pulsar para Suscribirse
           </button>
           
           <p onClick={handleLogout} className="forgot-password">Regresar al Login</p>
@@ -171,7 +183,8 @@ function Login() {
   }
 
   return (
-    <div className="login-container">
+    <div className={`login-container ${theme}`}>
+      <ThemeToggleButton />
       <form className="login-form" onSubmit={handleSubmit}>
         <h2>Iniciar Sesión</h2>
         
